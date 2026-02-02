@@ -1,0 +1,740 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Autoroad - Free Bootstrap 4 Template by Colorlib</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    
+    <link href="https://fonts.googleapis.com/css?family=Poppins:200,300,400,500,600,700,800&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <link rel="stylesheet" href="{% static 'css/open-iconic-bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/animate.css' %}">
+    
+    <link rel="stylesheet" href="{% static 'css/owl.carousel.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/owl.theme.default.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/magnific-popup.css' %}">
+
+    <link rel="stylesheet" href="{% static 'css/aos.css' %}">
+
+    <link rel="stylesheet" href="{% static 'css/ionicons.min.css' %}">
+
+    <link rel="stylesheet" href="{% static 'css/bootstrap-datepicker.css' %}">
+    <link rel="stylesheet" href="{% static 'css/jquery.timepicker.css' %}">
+
+    
+    <link rel="stylesheet" href="{% static 'css/flaticon.css' %}">
+    <link rel="stylesheet" href="{% static 'css/icomoon.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  </head>
+  <body>
+    
+	 <!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light" id="ftco-navbar">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'index' %}" style="font-size: 28px; font-weight: 800;">
+            Auto<span>road</span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-toggle="collapse"
+                data-target="#ftco-nav" aria-controls="ftco-nav"
+                aria-expanded="false" aria-label="Toggle navigation">
+            <span class="oi oi-menu"></span> Menu
+        </button>
+
+        <div class="collapse navbar-collapse" id="ftco-nav">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item active"><a href="{% url 'index' %}" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="{% url 'about' %}" class="nav-link">About</a></li>
+                <li class="nav-item"><a href="{% url 'pricing' %}" class="nav-link">Pricing</a></li>
+                <li class="nav-item"><a href="{% url 'car' %}" class="nav-link">Our Car</a></li>
+                <li class="nav-item"><a href="{% url 'blog' %}" class="nav-link">Blog</a></li>
+                <li class="nav-item"><a href="{% url 'contact' %}" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+<!-- END NAV -->
+
+<!-- HERO -->
+<div class="hero-wrap position-relative" style="height:85vh; display:flex; align-items:center;">
+
+    <img src="{% static 'images/bg_1.jpg' %}"
+         style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-1;">
+
+    <div class="overlay"
+         style="position:absolute; inset:0; background:rgba(0,0,0,0.4);"></div>
+
+    <div class="container position-relative">
+        <div class="row justify-content-center text-center mb-5">
+            <div class="col-md-10">
+                <h1 class="text-white mb-3" style="font-weight:800; font-size:50px;">
+                    Services Across 2000+ Cities
+                </h1>
+            </div>
+        </div>
+
+        <!-- BOOKING FORM -->
+        <div class="booking-form-wrap bg-white"
+             style="border-radius:16px; box-shadow:0 10px 30px rgba(0,0,0,.3);">
+
+            <!-- TABS -->
+            <div class="d-flex border-bottom" id="serviceTabs">
+                <button type="button" class="btn py-3 px-4 flex-fill active-tab"
+                        data-service="one-way" style="background:#33b5e5;color:#fff;">
+                    One Way
+                </button>
+                <button type="button" class="btn py-3 px-4 flex-fill" data-service="round-trip">
+                    Round Trip
+                </button>
+                <button type="button" class="btn py-3 px-4 flex-fill" data-service="local">
+                    Local
+                </button>
+                <button type="button" class="btn py-3 px-4 flex-fill" data-service="airport">
+                    Airport
+                </button>
+            </div>
+
+            <!-- FORM -->
+            <form method="POST" action="{% url 'save_search' %}" class="p-4">
+                {% csrf_token %}
+                <input type="hidden" name="trip_type" id="trip_type" value="ONE WAY">
+
+                <div class="row no-gutters align-items-center">
+
+                    <!-- FROM -->
+                    <div class="col-md-3 border-right px-3">
+                        <label class="small font-weight-bold text-muted">From</label>
+                        <input type="text" name="from_location"
+                               class="form-control border-0"
+                               placeholder="Bangalore"
+                               required>
+                    </div>
+
+                    <!-- TO -->
+                    <div class="col-md-3 border-right px-3">
+                        <label id="toLabel" class="small font-weight-bold text-muted">To</label>
+                        <input type="text" name="to_location"
+                               class="form-control border-0"
+                               placeholder="Enter Drop Location"
+                               required>
+                    </div>
+
+                    <!-- DATE -->
+                    <div class="col-md-3 border-right px-3">
+                        <label class="small font-weight-bold text-muted">Pickup Date</label>
+                        <input type="date" name="pickup_date"
+                               class="form-control border-0" required>
+                    </div>
+
+                    <!-- TIME -->
+                    <div class="col-md-3 px-3">
+                        <label class="small font-weight-bold text-muted">Pickup Time</label>
+                        <input type="time" name="pickup_time"
+                               class="form-control border-0" required>
+                    </div>
+                </div>
+
+                <!-- SUBMIT -->
+                <div class="text-center mt-4">
+                    <button type="submit"
+                            class="btn py-3 px-5"
+                            style="background:#f89d44;color:#fff;font-weight:800;">
+                        Explore Cabs
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+<!-- END HERO -->
+
+<!-- JS -->
+<script>
+    const buttons = document.querySelectorAll('#serviceTabs button');
+    const tripType = document.getElementById('trip_type');
+    const toLabel = document.getElementById('toLabel');
+
+    buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            buttons.forEach(b => {
+                b.style.background = 'transparent';
+                b.style.color = '#333';
+            });
+            btn.style.background = '#33b5e5';
+            btn.style.color = '#fff';
+
+            const mode = btn.dataset.service;
+            tripType.value = mode.toUpperCase();
+
+            if (mode === 'local') toLabel.innerText = "Package";
+            else if (mode === 'airport') toLabel.innerText = "Trip Type";
+            else toLabel.innerText = "To";
+        });
+    });
+</script>
+
+    <section class="ftco-section ftco-no-pb ftco-no-pt">
+    	<div class="container">
+	    	<div class="row">
+					<div class="col-md-12">
+						<div class="search-wrap-1 ftco-animate mb-5">
+							<form action="#" class="search-property-1">
+		        		<div class="row">
+		        			<div class="col-lg align-items-end">
+		        				<div class="form-group">
+		        					<label for="#">Select Model</label>
+		        					<div class="form-field">
+		          					<div class="select-wrap">
+		                      <div class="icon"><span class="ion-ios-arrow-down"></span></div>
+		                      <select name="" id="" class="form-control">
+		                      	<option value="">Select Model</option>
+		                        <option value="">Model 1</option>
+		                        <option value="">Model 2</option>
+		                        <option value="">Model 3</option>
+		                        <option value="">Model 4</option>
+		                        <option value="">Model 5</option>
+		                        <option value="">Model 6</option>
+		                        <option value="">Model 7</option>
+		                        <option value="">Model 8</option>
+		                        <option value="">Model 9</option>
+		                        <option value="">Model 10</option>
+		                      </select>
+		                    </div>
+				              </div>
+			              </div>
+		        			</div>
+		        			<div class="col-lg align-items-end">
+		        				<div class="form-group">
+		        					<label for="#">Select Brand</label>
+		        					<div class="form-field">
+		          					<div class="select-wrap">
+		                      <div class="icon"><span class="ion-ios-arrow-down"></span></div>
+		                      <select name="" id="" class="form-control">
+		                      	<option value="">Select Brand</option>
+		                        <option value="">Brand 1</option>
+		                        <option value="">Brand 2</option>
+		                        <option value="">Brand 3</option>
+		                        <option value="">Brand 4</option>
+		                        <option value="">Brand 5</option>
+		                        <option value="">Brand 6</option>
+		                        <option value="">Brand 7</option>
+		                        <option value="">Brand 8</option>
+		                        <option value="">Brand 9</option>
+		                        <option value="">Brand 10</option>
+		                      </select>
+		                    </div>
+				              </div>
+			              </div>
+		        			</div>
+		        			<div class="col-lg align-items-end">
+		        				<div class="form-group">
+		        					<label for="#">Year Model</label>
+		        					<div class="form-field">
+		          					<div class="select-wrap">
+		                      <div class="icon"><span class="ion-ios-arrow-down"></span></div>
+		                      <select name="" id="" class="form-control">
+		                      	<option value="">Year Model</option>
+		                        <option value="">2019</option>
+		                        <option value="">2018</option>
+		                        <option value="">2017</option>
+		                        <option value="">2016</option>
+		                        <option value="">2015</option>
+		                        <option value="">2014</option>
+		                      </select>
+		                    </div>
+				              </div>
+			              </div>
+		        			</div>
+		        			<div class="col-lg align-items-end">
+		        				<div class="form-group">
+		        					<label for="#">Price Limit</label>
+		        					<div class="form-field">
+		          					<div class="select-wrap">
+		                      <div class="icon"><span class="ion-ios-arrow-down"></span></div>
+		                      <select name="" id="" class="form-control">
+		                      	<option value="">$1</option>
+		                        <option value="">$50</option>
+		                        <option value="">$100</option>
+		                        <option value="">$200</option>
+		                        <option value="">$300</option>
+		                        <option value="">$400</option>
+		                        <option value="">$500</option>
+		                        <option value="">$600</option>
+		                        <option value="">$700</option>
+		                        <option value="">$800</option>
+		                        <option value="">$900</option>
+		                        <option value="">$1000</option>
+		                      </select>
+		                    </div>
+				              </div>
+			              </div>
+		        			</div>
+		        			<div class="col-lg align-self-end">
+		        				<div class="form-group">
+		        					<div class="form-field">
+				                <input type="submit" value="Search" class="form-control btn btn-primary">
+				              </div>
+			              </div>
+		        			</div>
+		        		</div>
+		        	</form>
+		        </div>
+					</div>
+	    	</div>
+	    </div>
+    </section>
+
+    <section class="ftco-section services-section ftco-no-pt ftco-no-pb" style="padding-bottom: 7em !important;">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-12 heading-section text-center ftco-animate mb-5">
+        <span class="subheading" style="color: #f89d44; text-transform: uppercase; font-weight: 700; letter-spacing: 2px; font-size: 12px;">Our Services</span>
+        <h2 class="mb-2" style="font-weight: 700; font-size: 40px; color: #000;">Our Services</h2>
+      </div>
+    </div>
+    
+    <div class="row d-flex">
+      <div class="col-md-3 d-flex align-self-stretch ftco-animate">
+        <div class="media block-6 services">
+          <div class="media-body py-md-4">
+            <div class="d-flex mb-3 align-items-center">
+              <div class="icon" style="color: #f89d44; font-size: 30px;"><span class="fa fa-wrench"></span></div>
+              <h3 class="heading mb-0 pl-3" style="font-size: 18px; font-weight: 600;">24/7 Car Support</h3>
+            </div>
+            <p style="color: #666; font-size: 15px;">A small river named Duden flows by their place and supplies it with you</p>
+          </div>
+        </div>      
+      </div>
+
+      <div class="col-md-3 d-flex align-self-stretch ftco-animate">
+        <div class="media block-6 services">
+          <div class="media-body py-md-4">
+            <div class="d-flex mb-3 align-items-center">
+              <div class="icon" style="color: #f89d44; font-size: 30px;"><span class="fa fa-map-marker"></span></div>
+              <h3 class="heading mb-0 pl-3" style="font-size: 18px; font-weight: 600;">Lots of location</h3>
+            </div>
+            <p style="color: #666; font-size: 15px;">A small river named Duden flows by their place and supplies it with you</p>
+          </div>
+        </div>      
+      </div>
+
+      <div class="col-md-3 d-flex align-self-stretch ftco-animate">
+        <div class="media block-6 services">
+          <div class="media-body py-md-4">
+            <div class="d-flex mb-3 align-items-center">
+              <div class="icon" style="color: #f89d44; font-size: 30px;"><span class="fa fa-laptop"></span></div>
+              <h3 class="heading mb-0 pl-3" style="font-size: 18px; font-weight: 600;">Reservation</h3>
+            </div>
+            <p style="color: #666; font-size: 15px;">A small river named Duden flows by their place and supplies it with you</p>
+          </div>
+        </div>      
+      </div>
+
+      <div class="col-md-3 d-flex align-self-stretch ftco-animate">
+        <div class="media block-6 services">
+          <div class="media-body py-md-4">
+            <div class="d-flex mb-3 align-items-center">
+              <div class="icon" style="color: #f89d44; font-size: 30px;"><span class="fa fa-car"></span></div>
+              <h3 class="heading mb-0 pl-3" style="font-size: 18px; font-weight: 600;">Rental Cars</h3>
+            </div>
+            <p style="color: #666; font-size: 15px;">A small river named Duden flows by their place and supplies it with you</p>
+          </div>
+        </div>      
+      </div>
+    </div>
+  </div>
+</section>
+    <section class="ftco-section bg-light">
+  <div class="container">
+
+    <div class="row justify-content-center mb-5">
+      <div class="col-md-7 text-center heading-section ftco-animate">
+        <span class="subheading">What we offer</span>
+        <h2 class="mb-2">Choose Your Car</h2>
+      </div>
+    </div>
+
+    <div class="row">
+      {% for car in cars %}
+      <div class="col-md-3 mb-4">
+        <div class="car-wrap rounded ftco-animate shadow-sm bg-white">
+
+          <div class="img rounded-top d-flex align-items-end position-relative"
+               style="overflow: hidden; height: 220px;">
+
+            {% if car.image %}
+              <img src="{{ car.image.url }}"
+                   alt="{{ car.name }}"
+                   class="w-100"
+                   style="object-fit: cover; height: 100%;">
+            {% else %}
+              <img src="{% static 'images/car-placeholder.jpg' %}"
+                   class="w-100"
+                   style="object-fit: cover; height: 100%;">
+            {% endif %}
+
+            <div class="price-wrap px-3 py-2"
+                 style="position: absolute; bottom: 10px; left: 0; background: #fff;">
+              <span class="rate"
+                    style="color: #f89d44; font-weight: 700; font-size: 20px;">
+                ₹{{ car.price_per_km }}
+              </span>
+              <span style="font-size: 10px; color: #b3b3b3; text-transform: uppercase;">
+                <br>per KM
+              </span>
+            </div>
+          </div>
+
+          <div class="text p-4 text-center">
+            <h2 class="mb-0" style="font-size: 18px; font-weight: 500;">
+              {{ car.name }}
+            </h2>
+            <span class="text-uppercase"
+                  style="font-size: 12px; letter-spacing: 1px; color: #ccc;">
+              {{ car.brand }}
+            </span>
+
+            <div class="d-flex mt-3">
+              <a href="#" class="btn btn-outline-light py-2 mr-1 w-100"
+                 style="color: #000; border: 1px solid #f2f2f2; font-size: 13px;">
+                Book now
+              </a>
+              <a href="{% url 'car' %}" class="btn btn-outline-light py-2 ml-1 w-100"
+                 style="color: #000; border: 1px solid #f2f2f2; font-size: 13px;">
+                Details
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      {% empty %}
+      <p class="text-center w-100">No cars available right now.</p>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+
+
+    <section class="ftco-section services-section img position-relative" style="padding: 7em 0; background-size: cover; background-repeat: no-repeat; background-position: center center;">
+    <img src="{% static 'images/bg_2.jpg' %}" alt="Services background" 
+         style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1;">
+    
+    <div class="overlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 0;"></div>
+
+    <div class="container" style="position: relative; z-index: 1;">
+        <div class="row justify-content-center mb-5">
+            <div class="col-md-7 text-center heading-section heading-section-white ftco-animate">
+                <span class="subheading" style="color: #f89d44; text-transform: uppercase; font-weight: 700; letter-spacing: 2px;">Work flow</span>
+                <h2 class="mb-3" style="color: #fff; font-weight: 700; font-size: 40px;">How it works</h2>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-3 d-flex align-self-stretch ftco-animate">
+                <div class="media block-6 services services-2 text-center d-block">
+                    <div class="icon d-flex align-items-center justify-content-center" 
+                         style="width: 80px; height: 80px; margin: 0 auto 30px auto; border: 2px solid #f89d44; border-radius: 50%; color: #fff; font-size: 30px;">
+                        <span class="fa fa-map-signs"></span>
+                    </div>
+                    <div class="media-body">
+                        <h3 class="heading mb-3" style="color: #fff; font-size: 18px; font-weight: 600;">Pick Destination</h3>
+                        <p style="color: rgba(255,255,255,0.8);">A small river named Duden flows by their place and supplies it with you</p>
+                    </div>
+                </div>      
+            </div>
+
+            <div class="col-md-3 d-flex align-self-stretch ftco-animate">
+                <div class="media block-6 services services-2 text-center d-block">
+                    <div class="icon d-flex align-items-center justify-content-center" 
+                         style="width: 80px; height: 80px; margin: 0 auto 30px auto; border: 2px solid #f89d44; border-radius: 50%; color: #fff; font-size: 30px;">
+                        <span class="fa fa-hand-pointer-o"></span>
+                    </div>
+                    <div class="media-body">
+                        <h3 class="heading mb-3" style="color: #fff; font-size: 18px; font-weight: 600;">Select Term</h3>
+                        <p style="color: rgba(255,255,255,0.8);">A small river named Duden flows by their place and supplies it with you</p>
+                    </div>
+                </div>      
+            </div>
+
+            <div class="col-md-3 d-flex align-self-stretch ftco-animate">
+                <div class="media block-6 services services-2 text-center d-block">
+                    <div class="icon d-flex align-items-center justify-content-center" 
+                         style="width: 80px; height: 80px; margin: 0 auto 30px auto; border: 2px solid #f89d44; border-radius: 50%; color: #fff; font-size: 30px;">
+                        <span class="fa fa-car"></span>
+                    </div>
+                    <div class="media-body">
+                        <h3 class="heading mb-3" style="color: #fff; font-size: 18px; font-weight: 600;">Choose A Car</h3>
+                        <p style="color: rgba(255,255,255,0.8);">A small river named Duden flows by their place and supplies it with you</p>
+                    </div>
+                </div>      
+            </div>
+
+            <div class="col-md-3 d-flex align-self-stretch ftco-animate">
+                <div class="media block-6 services services-2 text-center d-block">
+                    <div class="icon d-flex align-items-center justify-content-center" 
+                         style="width: 80px; height: 80px; margin: 0 auto 30px auto; border: 2px solid #f89d44; border-radius: 50%; color: #fff; font-size: 30px;">
+                        <span class="fa fa-smile-o"></span>
+                    </div>
+                    <div class="media-body">
+                        <h3 class="heading mb-3" style="color: #fff; font-size: 18px; font-weight: 600;">Enjoy The Ride</h3>
+                        <p style="color: rgba(255,255,255,0.8);">A small river named Duden flows by their place and supplies it with you</p>
+                    </div>
+                </div>      
+            </div>
+        </div>
+    </div>
+</section>
+
+    <section class="ftco-section testimony-section">
+  <div class="container">
+    <div class="row justify-content-center mb-5">
+      <div class="col-md-7 text-center heading-section ftco-animate">
+        <span class="subheading" style="color: #f89d44; text-transform: uppercase; font-weight: 700;">
+          Testimonial
+        </span>
+        <h2 class="mb-3">Happy Clients</h2>
+      </div>
+    </div>
+
+    <div class="row ftco-animate">
+      <div class="col-md-12">
+        <div class="carousel-testimony owl-carousel ftco-owl">
+
+          {% for client in happy_clients %}
+          <div class="item">
+            <div class="testimony-wrap text-center py-4 pb-5">
+
+              <div class="user-img mb-4">
+                <img 
+                  src="{{ client.image.url }}" 
+                  alt="{{ client.name }}" 
+                  class="user-photo"
+                >
+              </div>
+
+              <div class="text pt-4">
+                <p class="mb-4">{{ client.message }}</p>
+                <p class="name">{{ client.name }}</p>
+                <span class="position">{{ client.role }}</span>
+              </div>
+
+            </div>
+          </div>
+          {% endfor %}
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+		<section class="ftco-section ftco-no-pt ftco-no-pb mt-5">
+    <div class="container">
+        <div class="row no-gutters">
+            <div class="col-md-6 d-flex">
+                <div class="img img-2 w-100 position-relative" style="min-height: 500px;">
+                    <img src="{% static 'images/about.jpg' %}" alt="About image" 
+                         style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                </div>
+            </div>
+            
+            <div class="col-md-6 wrap-about py-md-5 ftco-animate">
+                <div class="heading-section mb-5 pl-md-5" style="padding-top: 50px; padding-bottom: 50px;">
+                    <span class="subheading" style="color: #f89d44; text-transform: uppercase; font-weight: 700; letter-spacing: 2px;">About us</span>
+                    <h2 class="mb-4" style="font-weight: 700; font-size: 40px;">Choose A Perfect Car</h2>
+
+                    <p style="color: #666;">A small river named Duden flows by their place and supplies it with the necessary regelialia. It is a paradisematic country, in which roasted parts of sentences fly into your mouth.</p>
+                    <p style="color: #666;">On her way she met a copy. The copy warned the Little Blind Text, that where it came from it would have been rewritten a thousand times and everything that was left from its origin would be the word "and" and the Little Blind Text should turn around and return to its own, safe country.</p>
+                    
+                    <p><a href="#" class="btn btn-primary px-4 py-3" style="background: #f89d44; border: 1px solid #f89d44; color: #fff;">Search Vehicle</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <section class="ftco-section">
+  <div class="container">
+
+    <div class="row justify-content-center mb-5">
+      <div class="col-md-7 heading-section text-center ftco-animate">
+        <span class="subheading" style="color:#f89d44;text-transform:uppercase;font-weight:700;">
+          Blog
+        </span>
+        <h2 style="font-weight:700;">Recent Blog</h2>
+      </div>
+    </div>
+
+    <div class="row d-flex">
+
+      {% for blog in blogs|slice:":3" %}
+      <div class="col-md-4 d-flex ftco-animate">
+        <div class="blog-entry justify-content-end w-100">
+
+          <a href="{% url 'blog-single' blog.id %}"
+             class="block-20 position-relative d-block"
+             style="height:270px;overflow:hidden;">
+            {# Check if image exists to prevent ValueError #}
+            {% if blog.image %}
+              <img src="{{ blog.image.url }}"
+                   alt="{{ blog.title }}"
+                   class="blog-img"
+                   style="width:100%;height:100%;object-fit:cover;">
+            {% else %}
+              <div style="width:100%;height:100%;background:#eee;display:flex;align-items:center;justify-content:center;color:#999;">
+                No Image
+              </div>
+            {% endif %}
+          </a>
+
+          <div class="text pt-4">
+            <div class="meta mb-3"
+                 style="font-size:12px;text-transform:uppercase;letter-spacing:1px;">
+
+              <div class="d-inline-block mr-2">
+                <a href="#" style="color:#b3b3b3;">
+                  {{ blog.created_at|date:"M. d, Y" }}
+                </a>
+              </div>
+
+              <div class="d-inline-block mr-2">
+                <a href="#" style="color:#b3b3b3;">Admin</a>
+              </div>
+            </div>
+
+            <h3 class="heading mt-2"
+                style="font-size:20px;font-weight:600;">
+              <a href="{% url 'blog-single' blog.id %}" style="color:#000;">
+                {{ blog.title }}
+              </a>
+            </h3>
+
+            {# Changed from short_description to description to match your models.py #}
+            <p style="color:#666;">
+              {{ blog.description|truncatewords:18 }}
+            </p>
+
+            <p><a href="{% url 'blog-single' blog.id %}" class="btn btn-primary">Continue</a></p>
+
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+
+    </div>
+
+  </div>
+</section>
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+<footer class="ftco-footer ftco-bg-dark ftco-section" style="background: #1a1a1a; padding: 7em 0;">
+  <div class="container">
+    <div class="row mb-5">
+      <div class="col-md">
+        <div class="ftco-footer-widget mb-4">
+          <h2 class="ftco-heading-2" style="color: #fff; font-weight: 700; font-size: 35px;">About Autoroad</h2>
+          <p style="color: rgba(255,255,255,0.7);">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
+          <ul class="ftco-footer-social list-unstyled float-md-left float-lft mt-5">
+            <li class="ftco-animate d-inline-block mr-2"><a href="#" class="social-icon"><span class="fa fa-twitter"></span></a></li>
+            <li class="ftco-animate d-inline-block mr-2"><a href="#" class="social-icon"><span class="fa fa-facebook"></span></a></li>
+            <li class="ftco-animate d-inline-block mr-2"><a href="#" class="social-icon"><span class="fa fa-instagram"></span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-md">
+        <div class="ftco-footer-widget mb-4 ml-md-5">
+          <h2 class="ftco-heading-2" style="color: #fff; font-weight: 700; font-size: 20px;">Information</h2>
+          <ul class="list-unstyled">
+            <li><a href="#" class="py-2 d-block" style="color: rgba(255,255,255,0.7);">About</a></li>
+            <li><a href="#" class="py-2 d-block" style="color: rgba(255,255,255,0.7);">Services</a></li>
+            <li><a href="#" class="py-2 d-block" style="color: rgba(255,255,255,0.7);">Term and Conditions</a></li>
+            <li><a href="#" class="py-2 d-block" style="color: rgba(255,255,255,0.7);">Best Price Guarantee</a></li>
+            <li><a href="#" class="py-2 d-block" style="color: rgba(255,255,255,0.7);">Privacy &amp; Cookies Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-md">
+        <div class="ftco-footer-widget mb-4">
+          <h2 class="ftco-heading-2" style="color: #fff; font-weight: 700; font-size: 20px;">Customer Support</h2>
+          <ul class="list-unstyled">
+            <li><a href="#" class="py-2 d-block" style="color: rgba(255,255,255,0.7);">FAQ</a></li>
+            <li><a href="#" class="py-2 d-block" style="color: rgba(255,255,255,0.7);">Payment Option</a></li>
+            <li><a href="#" class="py-2 d-block" style="color: rgba(255,255,255,0.7);">Booking Tips</a></li>
+            <li><a href="#" class="py-2 d-block" style="color: rgba(255,255,255,0.7);">How it works</a></li>
+            <li><a href="#" class="py-2 d-block" style="color: rgba(255,255,255,0.7);">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-md">
+        <div class="ftco-footer-widget mb-4">
+          <h2 class="ftco-heading-2" style="color: #fff; font-weight: 700; font-size: 20px;">Have a Questions?</h2>
+          <div class="block-23 mb-3">
+            <ul class="list-unstyled">
+              <li class="mb-3 d-flex">
+                <span class="fa fa-map-marker mr-3" style="color: #fff; font-size: 18px;"></span>
+                <span class="text" style="color: rgba(255,255,255,0.7);">203 Fake St. Mountain View, San Francisco, California, USA</span>
+              </li>
+              <li class="mb-3 d-flex">
+                <a href="#" class="d-flex">
+                  <span class="fa fa-phone mr-3" style="color: #fff; font-size: 18px;"></span>
+                  <span class="text" style="color: rgba(255,255,255,0.7);">+2 392 3929 210</span>
+                </a>
+              </li>
+              <li class="mb-3 d-flex">
+                <a href="#" class="d-flex">
+                  <span class="fa fa-paper-plane mr-3" style="color: #fff; font-size: 18px;"></span>
+                  <span class="text" style="color: rgba(255,255,255,0.7);">info@yourdomain.com</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-12 text-center">
+        <p style="color: rgba(255,255,255,0.5);">
+          Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved | This template is made with <i class="fa fa-heart" style="color: #f89d44;" aria-hidden="true"></i> by <a href="https://colorlib.com" target="_blank" style="color: #f89d44;">Colorlib</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+    
+  
+
+  <!-- loader -->
+  <div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px"><circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee"/><circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10" stroke="#F96D00"/></svg></div>
+
+
+<script src="{% static 'js/jquery.min.js' %}"></script>
+    <script src="{% static 'js/jquery-migrate-3.0.1.min.js' %}"></script>
+    <script src="{% static 'js/popper.min.js' %}"></script>
+    <script src="{% static 'js/bootstrap.min.js' %}"></script>
+    <script src="{% static 'js/jquery.easing.1.3.js' %}"></script>
+    <script src="{% static 'js/jquery.waypoints.min.js' %}"></script>
+    <script src="{% static 'js/jquery.stellar.min.js' %}"></script>
+    <script src="{% static 'js/owl.carousel.min.js' %}"></script>
+    <script src="{% static 'js/jquery.magnific-popup.min.js' %}"></script>
+    <script src="{% static 'js/aos.js' %}"></script>
+    <script src="{% static 'js/jquery.animateNumber.min.js' %}"></script>
+    <script src="{% static 'js/bootstrap-datepicker.js' %}"></script>
+    <script src="{% static 'js/jquery.timepicker.min.js' %}"></script>
+    <script src="{% static 'js/scrollax.min.js' %}"></script>
+    <script src="{% static 'js/google-map.js' %}"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+    
+  </body>
+</html>
